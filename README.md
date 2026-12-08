@@ -5,7 +5,7 @@ Final project for Berkeley MIDS class w266 where we utilized a Spotify dataset a
 
 
 ## Abstract
-Music evolves over time, and understanding what makes a song popular is challenging. Identifying which lyric and audio signals are associated with chart success could help the music industry with tasks like prioritizing releases and tracking shifts in listener taste. This project feeds chunks of song lyrics and music metadata into a fine-tuned BERT model to predict whether a song becomes a hit on the Billboard Weekly Hot 100, and measures how much lyrics contribute compared to metadata. BERT outperformed Naive Bayes by a wide margin and logistic regression narrowly, with lyrics carrying most of the signal. Retraining on newer songs over time could help track how the sound of popular music evolves.
+Music evolves over time, and understanding what makes a song popular is challenging. Identifying which lyric and audio signals are associated with chart success could help the music industry with tasks like prioritizing releases and tracking shifts in listener taste. This project feeds chunks of song lyrics and music metadata into a fine-tuned BERT model to predict whether a song becomes a hit on the Billboard Weekly Hot 100, and measures how much lyrics contribute compared to metadata. BERT achieved the best F1 and accuracy, with lyrics carrying most of the signal. Retraining on newer songs over time could help track how the sound of popular music evolves.
 
 ## Data
 
@@ -15,7 +15,7 @@ Music evolves over time, and understanding what makes a song popular is challeng
 
 ## How it works
 
-Lyrics are scored against two baselines first — Naive Bayes and logistic regression on TF-IDF lyrics + metadata (hits oversampled to 40/60 in training only). The main model is fine-tuned BERT-base: no text preprocessing, since BERT needs the full context, and lyrics split into 250-word chunks with 50-word overlap because BERT caps at 512 tokens. In the lyrics+metadata run, each chunk is prepended with the song's metadata as text, followed by a `[SEP]` token. Chunk probabilities are combined with an OLS regression into one song-level probability, with a 0.4 cutoff chosen from the accuracy/F1 tradeoff.
+Lyrics are scored against two baselines first — Naive Bayes and logistic regression on TF-IDF lyrics + metadata (hits oversampled to 40/60 in training only). The main model is fine-tuned BERT-base: no text preprocessing, since BERT needs the full context, and lyrics split into 250-word chunks with 50-word overlap because BERT caps at 512 tokens. In the lyrics+metadata run, each chunk is prepended with the song's metadata as text, followed by a `[SEP]` token. Chunk probabilities are combined with an OLS regression into one song-level probability, with a 0.4 cutoff chosen from the accuracy/F1 tradeoff on the test set (see note under Results).
 
 ![Lyric chunking: 250 words per chunk, 50-word overlap, metadata prepended as text](assets/bert_chunking.png)
 
@@ -27,10 +27,12 @@ Lyrics are scored against two baselines first — Naive Bayes and logistic regre
 
 ## Results
 
-Fine-tuned BERT achieved the best F1 (0.36), well ahead of Naive Bayes (0.04) but only narrowly ahead of logistic regression (0.34), which suggests most of the predictive signal comes from the lyrics themselves rather than from model complexity. Accuracy was 87.9%, but with only ~20% hits in the data, predicting "non-hit" every time already scores ~80%, so F1 is the honest measure here. The main finding: lyrics carried most of the signal, while audio features and artist star power added almost nothing.
+Fine-tuned BERT achieved the best F1 (0.36) and accuracy (87.9%). Naive Bayes lagged far behind (F1 0.04). Logistic regression came close on F1 (0.34) but had much lower accuracy (72.9%, below the ~80% of always predicting "non-hit"). With only ~20% hits, F1 is the more honest measure. Lyrics carried most of the signal; audio metadata added a modest lift (+2.9 F1 points for fine-tuned BERT, +6 for logistic regression).
 
 - Lyrics carried most of the signal — metadata added only 0.8 points of F1.
 - In the logistic regression importances, the top 79 variables were all lyrics; the top metadata variables were non-lexical vocables, then loudness and the star variable.
+
+**Note:** The 0.4 cutoff was chosen from test-set accuracy/F1 curves as a balance between the two (F1 alone peaks near 0.2), so reported scores are slightly optimistic.
 
 ## Reports
 
