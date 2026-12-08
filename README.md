@@ -9,7 +9,9 @@ Music evolves over time and identifying features that make a song popular is cha
 
 ## Results
 
-Fine-tuned BERT (lyrics + metadata) predicted Billboard Hot 100 hits with **87.9% accuracy** (F1: 0.36), outperforming Naive Bayes and logistic regression baselines. Lyrics alone carried most of the signal — adding audio/metadata features barely moved performance.
+## Results
+
+Fine-tuned BERT identified Billboard hits far better than traditional baselines (F1: 0.36 vs 0.04 for Naive Bayes and 0.34 for logistic regression). Accuracy was 87.9% — but with only ~20% hits in the data, predicting "non-hit" every time already scores ~80%, so F1 is the honest measure here. The main finding: lyrics carried most of the signal; audio features and artist star power added almost nothing.
 
 ## Reports
 
