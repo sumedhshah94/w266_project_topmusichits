@@ -7,6 +7,14 @@ Final project for Berkeley MIDS class w266 where we utilized a Spotify dataset a
 ## Abstract
 Music evolves over time and identifying features that make a song popular is challenging. However, the music industry can immensely benefit by incorporating specific features like certain lyric phrases and musical attributes to produce more hit songs that will make the Billboard charts. This project explores feeding in chunks of song lyrics and its music metadata into a fine-tuned BERT model to identify hit songs and hones in on the importance of lyrics compared to the song’s metadata. Compared with traditional classification models like Naive Bayes and Logistic Regression, BERT achieves higher performance in classifying hits. Training BERT consistently with newer songs would make it possible to understand the ever evolving direction of music and seems like a promising approach to produce more hit songs.
 
+## Results
+
+Fine-tuned BERT (lyrics + metadata) predicted Billboard Hot 100 hits with **87.9% accuracy** (F1: 0.36), outperforming Naive Bayes and logistic regression baselines. Lyrics alone carried most of the signal — adding audio/metadata features barely moved performance.
+
+## Reports
+
+- [Final report (PDF)](reports/Top_Music_Hit_Classification_Using_BERT_FINALREPORT.pdf)
+  
 # Project Organization
 
     ├── LICENSE
