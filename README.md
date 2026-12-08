@@ -9,8 +9,6 @@ Music evolves over time and identifying features that make a song popular is cha
 
 ## Results
 
-## Results
-
 Fine-tuned BERT identified Billboard hits far better than traditional baselines (F1: 0.36 vs 0.04 for Naive Bayes and 0.34 for logistic regression). Accuracy was 87.9% — but with only ~20% hits in the data, predicting "non-hit" every time already scores ~80%, so F1 is the honest measure here. The main finding: lyrics carried most of the signal; audio features and artist star power added almost nothing.
 
 ## Reports
