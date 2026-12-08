@@ -7,9 +7,30 @@ Final project for Berkeley MIDS class w266 where we utilized a Spotify dataset a
 ## Abstract
 Music evolves over time and identifying features that make a song popular is challenging. However, the music industry can immensely benefit by incorporating specific features like certain lyric phrases and musical attributes to produce more hit songs that will make the Billboard charts. This project explores feeding in chunks of song lyrics and its music metadata into a fine-tuned BERT model to identify hit songs and hones in on the importance of lyrics compared to the song’s metadata. Compared with traditional classification models like Naive Bayes and Logistic Regression, BERT achieves higher performance in classifying hits. Training BERT consistently with newer songs would make it possible to understand the ever evolving direction of music and seems like a promising approach to produce more hit songs.
 
+## Data
+
+- Spotify songs, lyrics, and audio metadata, 2000–2020; labels from the Billboard Weekly Hot 100. Only ~20% of songs are hits.
+- Temporal split, not random: pre-2017 for training, 2017–2020 for testing, to avoid leaking future songs into training.
+- Features: lyrics, audio metadata (danceability, energy, valence, acousticness, speechiness, loudness, tempo, duration, genre), a "star" variable for artists with a previous hit, and non-lexical vocables ("lalala", "ooh") — which prior work dropped, but which carry signal here.
+
+## How it works
+
+Lyrics are scored against two baselines first — Naive Bayes and logistic regression on TF-IDF lyrics + metadata (hits oversampled to 40/60 in training only). The main model is fine-tuned BERT-base: no text preprocessing, since BERT needs the full context, and lyrics split into 250-word chunks with 50-word overlap because BERT caps at 512 tokens. In the lyrics+metadata run, each chunk is prepended with the song's metadata as text, followed by a `[SEP]` token. Chunk probabilities are combined with an OLS regression into one song-level probability, with a 0.4 cutoff chosen from the accuracy/F1 tradeoff.
+
+![Lyric chunking: 250 words per chunk, 50-word overlap, metadata prepended as text](assets/bert_chunking.png)
+
+*Lyric chunking. BERT caps at 512 tokens, so long lyrics are split into 250-word chunks with 50 words of overlap, and each chunk is scored separately. The overlap keeps context from being cut mid-phrase.*
+
+![From chunks to one song-level prediction: per-chunk probabilities combined by OLS regression](assets/bert_aggregation.png)
+
+*Chunk aggregation. Each chunk gets its own hit probability, and an OLS regression weights them into a single song-level probability. A cutoff of 0.4 — chosen from the accuracy/F1 tradeoff, not the default 0.5 — decides hit vs. non-hit. Probabilities shown are an illustrative example, not a real song from the test set.*
+
 ## Results
 
 Fine-tuned BERT identified Billboard hits far better than traditional baselines (F1: 0.36 vs 0.04 for Naive Bayes and 0.34 for logistic regression). Accuracy was 87.9% — but with only ~20% hits in the data, predicting "non-hit" every time already scores ~80%, so F1 is the honest measure here. The main finding: lyrics carried most of the signal; audio features and artist star power added almost nothing.
+
+- Lyrics carried most of the signal — metadata added only 0.8 points of F1.
+- In the logistic regression importances, the top 79 variables were all lyrics; the top metadata variables were non-lexical vocables, then loudness and the star variable.
 
 ## Reports
 
