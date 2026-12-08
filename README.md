@@ -5,7 +5,7 @@ Final project for Berkeley MIDS class w266 where we utilized a Spotify dataset a
 
 
 ## Abstract
-Music evolves over time and identifying features that make a song popular is challenging. However, the music industry can immensely benefit by incorporating specific features like certain lyric phrases and musical attributes to produce more hit songs that will make the Billboard charts. This project explores feeding in chunks of song lyrics and its music metadata into a fine-tuned BERT model to identify hit songs and hones in on the importance of lyrics compared to the song’s metadata. Compared with traditional classification models like Naive Bayes and Logistic Regression, BERT achieves higher performance in classifying hits. Training BERT consistently with newer songs would make it possible to understand the ever evolving direction of music and seems like a promising approach to produce more hit songs.
+Music evolves over time, and understanding what makes a song popular is challenging. Identifying which lyric and audio signals are associated with chart success could help the music industry with tasks like prioritizing releases and tracking shifts in listener taste. This project feeds chunks of song lyrics and music metadata into a fine-tuned BERT model to predict whether a song becomes a hit on the Billboard Weekly Hot 100, and measures how much lyrics contribute compared to metadata. BERT outperformed Naive Bayes by a wide margin and logistic regression narrowly, with lyrics carrying most of the signal. Retraining on newer songs over time could help track how the sound of popular music evolves.
 
 ## Data
 
@@ -27,7 +27,7 @@ Lyrics are scored against two baselines first — Naive Bayes and logistic regre
 
 ## Results
 
-Fine-tuned BERT identified Billboard hits far better than traditional baselines (F1: 0.36 vs 0.04 for Naive Bayes and 0.34 for logistic regression). Accuracy was 87.9% — but with only ~20% hits in the data, predicting "non-hit" every time already scores ~80%, so F1 is the honest measure here. The main finding: lyrics carried most of the signal; audio features and artist star power added almost nothing.
+Fine-tuned BERT achieved the best F1 (0.36), well ahead of Naive Bayes (0.04) but only narrowly ahead of logistic regression (0.34), which suggests most of the predictive signal comes from the lyrics themselves rather than from model complexity. Accuracy was 87.9%, but with only ~20% hits in the data, predicting "non-hit" every time already scores ~80%, so F1 is the honest measure here. The main finding: lyrics carried most of the signal, while audio features and artist star power added almost nothing.
 
 - Lyrics carried most of the signal — metadata added only 0.8 points of F1.
 - In the logistic regression importances, the top 79 variables were all lyrics; the top metadata variables were non-lexical vocables, then loudness and the star variable.
