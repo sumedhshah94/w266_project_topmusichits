@@ -1,8 +1,9 @@
 # Predicting Top Music Hits Using BERT
 
 
-Final project for Berkeley MIDS class w266 where we utilized a Spotify dataset and analyzed various songs' lyrics and their music metadata from 2000–2020 and predicted whether the song would be a top hit on the Billboard Weekly Hot 100 charts. Group members include Sumedh Shah, Kanika Mahajan, and Natali Ojeda Meneses. Idea and primary data science work done by Sumedh Shah.
+Final project for Berkeley MIDS class w266 where we utilized a Spotify dataset and analyzed various songs' lyrics and their music metadata from 2000–2020 and predicted whether the song would be a top hit on the Billboard Weekly Hot 100 charts. Group members include Sumedh Shah, Kanika Mahajan, and Natali Ojeda Meneses. 
 
+**My contribution:** Conceived the project idea & owned research ideation, BERT model development, and validation
 
 ## Abstract
 Music evolves over time, and understanding what makes a song popular is challenging. Identifying which lyric and audio signals are associated with chart success could help the music industry with tasks like prioritizing releases and tracking shifts in listener taste. This project feeds chunks of song lyrics and music metadata into a fine-tuned BERT model to predict whether a song becomes a hit on the Billboard Weekly Hot 100, and measures how much lyrics contribute compared to metadata. BERT achieved the best F1 and accuracy, with lyrics carrying most of the signal. Retraining on newer songs over time could help track how the sound of popular music evolves.
