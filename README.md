@@ -29,7 +29,6 @@ Lyrics are scored against two baselines first — Naive Bayes and logistic regre
 
 Fine-tuned BERT achieved the best F1 (0.36) and accuracy (87.9%). Naive Bayes lagged far behind (F1 0.04). Logistic regression came close on F1 (0.34) but had much lower accuracy (72.9%, below the ~80% of always predicting "non-hit"). With only ~20% hits, F1 is the more honest measure. Lyrics carried most of the signal; audio metadata added a modest lift (+2.9 F1 points for fine-tuned BERT, +6 for logistic regression).
 
-- Lyrics carried most of the signal — metadata added only 0.8 points of F1.
 - In the logistic regression importances, the top 79 variables were all lyrics; the top metadata variables were non-lexical vocables, then loudness and the star variable.
 
 **Note:** The 0.4 cutoff was chosen from test-set accuracy/F1 curves as a balance between the two (F1 alone peaks near 0.2), so reported scores are slightly optimistic.
